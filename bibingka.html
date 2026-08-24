@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bibingka | Filipino Sweet Delights</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #FFF3D6;
+            color: #5C1010;
+        }
+
+        header {
+            background-color: #7A1515;
+            color: #FFF3D6;
+            padding: 20px 50px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+          font-family: "Brush Script MT", cursive;
+        }
+
+        nav a {
+            color: #FFF3D6;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #F2B705;
+        }
+
+        .hero {
+            padding: 70px 8%;
+            background-color: #FFF3D6;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 50px;
+            min-height: 450px;
+        }
+
+        .hero-image {
+            width: 45%;
+            max-width: 500px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+
+            border-radius: 20px;
+            border: 4px solid #F2B705;
+
+            box-shadow: 0 8px 20px rgba(92, 16, 16, 0.2);
+        }
+
+        .hero-text {
+            max-width: 550px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #F2B705;
+            color: #5C1010;
+
+            padding: 7px 15px;
+            border-radius: 20px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 {
+            font-size: 55px;
+            color: #7A1515;
+            margin-bottom: 15px;
+          font-family: "Brush Script MT", cursive;
+        }
+
+        .hero-text h1 span {
+            color: #D99A00;
+          font-family: "Brush Script MT", cursive;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .content {
+            padding: 70px 10%;
+            background-color: #FFF8E8;
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .content-box {
+            background-color: #FFF3D6;
+
+            border-left: 5px solid #F2B705;
+            border-radius: 12px;
+
+            padding: 30px;
+            margin-bottom: 30px;
+
+            box-shadow: 0 4px 12px rgba(92, 16, 16, 0.08);
+        }
+
+        .content-box h2 {
+            color: #7A1515;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content-box p {
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .ingredients {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 40px;
+        }
+
+        .ingredients li {
+            list-style: none;
+            padding: 9px 0;
+            border-bottom: 1px solid #E4C98A;
+        }
+
+        .ingredients li::before {
+            content: "✦ ";
+            color: #D99A00;
+            font-weight: bold;
+        }
+
+        .steps p {
+            margin-bottom: 15px;
+        }
+
+        .step-number {
+            color: #D99A00;
+            font-weight: bold;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .fact {
+            background-color: #7A1515;
+            color: #FFF3D6;
+
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .fact h3 {
+            color: #F2B705;
+            margin-bottom: 10px;
+          font-family: "Cinzel", serif;
+        }
+
+        .fact p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .back-button a {
+            display: inline-block;
+
+            background-color: #7A1515;
+            color: #FFF3D6;
+
+            text-decoration: none;
+
+            padding: 13px 28px;
+            border-radius: 25px;
+
+            font-weight: bold;
+        }
+
+        .back-button a:hover {
+            background-color: #D99A00;
+            color: #5C1010;
+        }
+
+        footer {
+            background-color: #5C1010;
+            color: #FFF3D6;
+
+            text-align: center;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #F2B705;
+        }
+
+        @media (max-width: 800px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 18px 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 14px;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 50px 20px;
+                text-align: center;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+            .hero-image img {
+                height: 280px;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
+            }
+
+            .ingredients {
+                grid-template-columns: 1fr;
+            }
+
+            .facts {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        Scrumptious Filipino Desserts
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#desserts">Desserts</a>
+        <a href="about.html">About</a>
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-image">
+
+        <img src="bibingka.jpg" alt="Bibingka">
+
+    </div>
+
+    <div class="hero-text">
+
+        <div class="tag">
+            FILIPINO DESSERT
+        </div>
+
+        <h1>
+            <span>Bibingka</span>
+        </h1>
+
+        <p>
+            Bibingka is a soft and slightly sweet Filipino
+            rice cake traditionally associated with the
+            Christmas season. It is commonly enjoyed after
+            Simbang Gabi and during holiday gatherings.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="content">
+
+<div class="content-container">
+
+    <div class="content-box">
+
+        <h2>About Bibingka</h2>
+
+        <p>
+            Bibingka is a traditional Filipino rice cake
+            made from rice flour and coconut milk. It has
+            a soft texture and is often topped with butter,
+            sugar, grated coconut, or salted egg.
+        </p>
+
+    </div>
+
+
+    <div class="content-box">
+
+        <h2>History</h2>
+
+        <p>
+            Bibingka has been part of Filipino food traditions
+            for generations. It became especially connected
+            with Filipino Christmas traditions and is commonly
+            sold near churches during the Simbang Gabi season.
+        </p>
+
+    </div>
+
+
+    <div class="content-box">
+
+        <h2>Main Ingredients</h2>
+
+        <ul class="ingredients">
+
+            <li>Rice flour</li>
+            <li>Coconut milk</li>
+            <li>Eggs</li>
+            <li>Sugar</li>
+            <li>Butter</li>
+            <li>Salted egg</li>
+            <li>Grated coconut</li>
+            <li>Banana leaves</li>
+
+        </ul>
+
+    </div>
+
+
+    <div class="content-box">
+
+        <h2>How It Is Made</h2>
+
+        <div class="steps">
+
+            <p>
+                <span class="step-number">Step 1:</span>
+                Prepare the rice flour mixture with coconut
+                milk, eggs, and sugar.
+            </p>
+
+            <p>
+                <span class="step-number">Step 2:</span>
+                Line a baking mold with banana leaves.
+            </p>
+
+            <p>
+                <span class="step-number">Step 3:</span>
+                Pour the batter into the prepared mold.
+            </p>
+
+            <p>
+                <span class="step-number">Step 4:</span>
+                Bake until the bibingka is cooked and lightly
+                browned.
+            </p>
+
+            <p>
+                <span class="step-number">Step 5:</span>
+                Add butter, sugar, coconut, or salted egg
+                before serving.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="content-box">
+
+        <h2>Fun Facts</h2>
+
+        <div class="facts">
+
+            <div class="fact">
+                <h3> Christmas</h3>
+                <p>
+                    Bibingka is strongly associated with
+                    Filipino Christmas traditions.
+                </p>
+            </div>
+
+            <div class="fact">
+                <h3> Banana Leaves</h3>
+                <p>
+                    Banana leaves are traditionally used
+                    when preparing bibingka.
+                </p>
+            </div>
+
+            <div class="fact">
+                <h3> Coconut</h3>
+                <p>
+                    Grated coconut is a popular topping
+                    for bibingka.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="back-button">
+
+        <a href="index.html">
+            ← Back to Desserts
+        </a>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026
+        <span>Scrumptious Filipino Desserts</span>
+    
+    </p>
+
+</footer>
+
+</body>
+</html>
